@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mazda 787B — A 24-Hour Story</title>
+    <link rel="icon" type="image/png" href="img/hd-mazda-logo-emblem-transparent-removebg-preview.png">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Anton&display=swap" rel="stylesheet">
+    <style>
+        /* Page-specific storytelling styles */
+        .story-shell { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .hero-title { font-family: 'Anton', sans-serif; font-size: clamp(2.5rem, 9vw, 6rem); letter-spacing: 0.06em; text-transform: uppercase; line-height: 0.95; margin: 40px 0 10px 0; }
+        .hero-sub { font-weight: 300; color: #666; margin-bottom: 30px; letter-spacing: 0.05em; }
+        .chapters { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(520px, 2fr); gap: 40px; align-items: start; }
+        .chapter { padding: 56px 0; border-top: 1px solid #e6e6e6; }
+        .chapter:first-of-type { border-top: 0; }
+        .chapter-kicker { color: #b8a86b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+        .chapter-title { font-family: 'Anton', sans-serif; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: 0.04em; margin: 6px 0 14px 0; }
+        .chapter-lead { font-weight: 400; color: #333; line-height: 1.9; }
+        .voice { font-style: italic; color: #111; margin-top: 14px; }
+        .sticky-label { position: sticky; top: 20px; align-self: start; }
+        .eyeline { height: 2px; width: 60px; background: #b8a86b; margin: 10px 0 18px 0; }
+        .atmos { color: #777; letter-spacing: 0.05em; text-transform: uppercase; font-size: 0.85rem; }
+        .wide-quote { font-family: 'Anton', sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: 0.04em; line-height: 1.2; margin: 26px 0; }
+        .scroll-hint { text-align: center; font-size: 0.85rem; color: #999; margin: 10px 0 30px 0; }
+        .scroll-cta { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #e6e6e6; padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #111; letter-spacing: 0.04em; transition: transform 200ms ease, background 200ms ease, color 200ms ease; }
+        .scroll-cta:hover { background: #111; color: #fff; transform: translateY(-2px); }
+        .scroll-cta .arrow { width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); display: inline-block; animation: bob 1.2s infinite ease-in-out; }
+        @keyframes bob { 0%,100% { transform: translateY(0) rotate(45deg); } 50% { transform: translateY(4px) rotate(45deg); } }
+        @media (max-width: 900px) { .chapters { grid-template-columns: 1fr; gap: 24px; } .sticky-label { position: static; } }
+
+        /* Media blocks */
+        .media-block { margin: 18px 0 24px 0; border: 1px solid #ececec; box-shadow: 0 10px 26px rgba(0,0,0,0.06); overflow: hidden; background: #000; }
+        .media-img { width: 100%; height: 100%; display: block; object-fit: cover; }
+        .ratio-16x9 { position: relative; padding-top: 56.25%; }
+        .ratio-21x9 { position: relative; padding-top: 42.857%; }
+        .ratio-fill > * { position: absolute; inset: 0; }
+        .ambient-video { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05) saturate(1.1); }
+        .media-gradient::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0)); pointer-events: none; }
+
+        /* Reveal + subtle parallax */
+        .reveal { opacity: 0; transform: translateY(24px) scale(0.98); transition: opacity 700ms ease, transform 800ms ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+        .parallax { will-change: transform; }
+
+        /* Footer line alignment limited to content width */
+        .footer { border-top: 0; }
+        .footer .story-shell { border-top: 1px solid #d4d4d4; padding-top: 28px; }
+    </style>
+    <meta name="description" content="A cinematic, story-driven history of the Mazda 787B — told like a 24-hour race, in the car's own voice.">
+</head>
+<body id="top">
+    <!-- Header (same width as footer via container) -->
+    <nav class="navigation container">
+        <div class="nav-logo">
+            <a href="index.html">
+                <img src="img/hd-mazda-logo-emblem-transparent-removebg-preview.png" alt="Mazda Logo" class="nav-logo-img">
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="#chapter-1" class="nav-link">Birth</a>
+            <a href="#chapter-2" class="nav-link">Struggle</a>
+            <a href="#chapter-3" class="nav-link">1991 Victory</a>
+            <a href="#chapter-4" class="nav-link">Legacy</a>
+        </div>
+    </nav>
+
+    <header class="story-shell">
+        <h1 class="hero-title">Mazda 787B</h1>
+        <div class="eyeline"></div>
+        <p class="hero-sub">A 24‑hour story told like a race — part memory, part machine, all heart.</p>
+        <p class="scroll-hint"><a href="#chapter-1" class="scroll-cta">Begin the race <span class="arrow"></span></a></p>
+    </header>
+
+    <main class="story-shell">
+        <!-- Chapter 1: Birth -->
+        <section class="chapter chapters" id="chapter-1">
+            <aside class="sticky-label">
+                <div class="chapter-kicker">Chapter 1</div>
+                <h2 class="chapter-title">Birth</h2>
+                <div class="atmos">Hiroshima • 1990 • R26B • Four rotors</div>
+            </aside>
+            <div>
+                <figure class="media-block ratio-21x9 ratio-fill reveal">
+                    <img src="img/R26B.png" alt="R26B four-rotor heart" class="media-img">
+                </figure>
+                <p class="chapter-lead">It began in rooms that smelled of metal and rain. Engineers in white coats chased a sound no piston could make — a high, liquid scream that lived in circles. The rotary wasn’t just architecture; it was a belief. Mazda built the <strong>787B</strong> to last not for a lap, but for a day and a night and a day again.</p>
+                <p class="chapter-lead">Carbon monocoque, <strong>R26B</strong> four‑rotor heart, peripheral ports like open throats singing for air. The assignment was impossible on paper: conquer endurance racing not with cylinders, but with motion that never stops — triangles turning in a perfect dance.</p>
+                <p class="voice">“I remember my first ignition — a shimmer, then fire. I learned my own voice in a fluorescent dawn. They looked at me like I was a question. I answered with song.”</p>
+            </div>
+        </section>
+
+        <!-- Chapter 2: Struggle -->
+        <section class="chapter chapters" id="chapter-2">
+            <aside class="sticky-label">
+                <div class="chapter-kicker">Chapter 2</div>
+                <h2 class="chapter-title">Struggle</h2>
+                <div class="atmos">WEC & IMSA • oil, heat, resolve</div>
+            </aside>
+            <div>
+                <figure class="media-block ratio-16x9 ratio-fill reveal">
+                    <img src="img/poster.jpg" alt="Early battles — learning to endure" class="media-img">
+                </figure>
+                <p class="chapter-lead">The early races were a mountain made of hours. Against <strong>Mercedes</strong>, <strong>Porsche</strong>, and <strong>Jaguar</strong>, we were an accent in a foreign language. Heat soaked the cockpit. Fuel windows narrowed. A sensor blinked at midnight and a thousand hands reached in with tools that felt like prayers.</p>
+                <p class="chapter-lead">There were failures — of gaskets, of gears, of certainty. But in each setback the team learned how to ask the right questions of fate: how hot can a dream run, and still be called reliable? The answer took shape in the hum between sunrise and pit‑lane concrete.</p>
+                <p class="voice">“I carried every DNF like a scar under paint. The giants watched, amused. I watched the horizon. I was built to be patient.”</p>
+            </div>
+        </section>
+
+        <!-- Chapter 3: 1991 Le Mans Victory -->
+        <section class="chapter chapters" id="chapter-3">
+            <aside class="sticky-label">
+                <div class="chapter-kicker">Chapter 3</div>
+                <h2 class="chapter-title">The 1991 Le Mans Victory</h2>
+                <div class="atmos">Circuit de la Sarthe • 24 Hours • Car 55</div>
+            </aside>
+            <div>
+                <figure class="media-block ratio-21x9 ratio-fill reveal media-gradient">
+                    <video class="ambient-video" src="mp4/sound.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                </figure>
+                <p class="chapter-lead">Green and orange burned against the grey of dawn. Headlights carved tunnels through mist, finding braking boards by memory and faith. The <strong>R26B</strong> howled above 9,000 rpm — a blade of sound — and the night bent around it. In the pits, hands moved like choreography. Fuel in. Tires on. A nod. Back to the hunt.</p>
+                <p class="chapter-lead">Hour 18: fatigue felt like gravity. Hour 22: the track smelled of rubber and stories. Then the final stints — clean, relentless — and the scoreboard told the kind of truth that erases history and rewrites it in the color of your livery.</p>
+                <p class="wide-quote">The checkered flag fell, and for the first time ever, <em>a Japanese car won Le Mans</em>. The world heard a rotary sing victory.</p>
+                <p class="voice">“I didn’t cry. Machines do other things. I cooled. I clicked. I waited for the roar of the crowd to sink into my chassis. I was no longer an experiment. I was an answer.”</p>
+            </div>
+        </section>
+
+        <!-- Chapter 4: Legacy -->
+        <section class="chapter chapters" id="chapter-4">
+            <aside class="sticky-label">
+                <div class="chapter-kicker">Chapter 4</div>
+                <h2 class="chapter-title">Legacy</h2>
+                <div class="atmos">Goodwood • Gran Turismo • Hiroshima</div>
+            </aside>
+            <div>
+                <figure class="media-block ratio-16x9 ratio-fill reveal">
+                    <img src="img/1991_Le_Mans_Winner.png" alt="Echoes of victory" class="media-img parallax" data-speed="0.15">
+                </figure>
+                <p class="chapter-lead">They retired me, but never silenced me. My voice lives in <strong>Goodwood hillclimbs</strong>, in the echo chambers of <strong>Gran Turismo</strong>, and in the late‑night screens of students who sketch rotor housings where other kids draw hearts. Engineers still walk past my carbon skin and touch it like a relic.</p>
+                <p class="chapter-lead">What happened at Le Mans wasn’t just a victory. It was proof that audacity can finish 24 hours ahead of doubt. Mazda’s spirit found a frequency, and I happened to be tuned to it.</p>
+                <p class="voice">“Close your eyes. Hear me. I am still downshifting for Arnage, still full‑throttle past the pits, still turning circles inside circles. I am the 787B — alive, immortal, and racing wherever memory has a track.”</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="story-shell">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <img src="img/hd-mazda-logo-emblem-transparent-removebg-preview.png" alt="Mazda Logo" class="logo-img">
+                    <span class="footer-note">Mazda 787B — Le Mans 1991</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#chapter-1" class="footer-link">Birth</a>
+                    <a href="#chapter-2" class="footer-link">Struggle</a>
+                    <a href="#chapter-3" class="footer-link">Victory</a>
+                    <a href="#top" class="footer-link">Back to top</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="copyright">© 2025 Mazda Showcase</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+<script>
+// Reveal on scroll
+(function(){
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { items.forEach(function(el){ el.classList.add('visible'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  items.forEach(function(el){ io.observe(el); });
+})();
+
+// Lightweight parallax
+(function(){
+  var els = [].slice.call(document.querySelectorAll('.parallax'));
+  if (!els.length) return;
+  function raf(){
+    els.forEach(function(el){
+      var speed = parseFloat(el.dataset.speed || '0.1');
+      var rect = el.getBoundingClientRect();
+      var offset = (rect.top + rect.height * 0.5 - window.innerHeight * 0.5) * speed;
+      el.style.transform = 'translateY(' + (-offset).toFixed(2) + 'px)';
+    });
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+})();
+</script>
+</html>
+
